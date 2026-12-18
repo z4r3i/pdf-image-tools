@@ -298,6 +298,24 @@ body {
 .status { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .status--err { color: var(--err); }
 
+.info-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.info-row__key { color: var(--muted); }
+.info-row__val { font-weight: 700; word-break: break-word; text-align: end; }
+
 .filelist {
   margin: 14px 0 0;
   padding: 12px 16px;

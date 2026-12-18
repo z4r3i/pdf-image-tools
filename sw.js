@@ -1,8 +1,9 @@
 /*
- * Service worker ابزار PDF و تصویر.
- * پوستهٔ برنامه را پیش‌کش می‌کند و کتابخانهٔ pdf-lib را (پس از اولین اجرا) آفلاین در دسترس می‌گذارد.
+ * Service worker ابزار فایل.
+ * پوستهٔ برنامه را پیش‌کش می‌کند و کتابخانه‌های CDN (pdf-lib و هستهٔ ffmpeg.wasm) را
+ * پس از اولین اجرا آفلاین در دسترس می‌گذارد.
  */
-const VERSION = 'pt-v1';
+const VERSION = 'pt-v2';
 
 const SHELL = [
   './',
@@ -36,8 +37,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // کتابخانهٔ pdf-lib از CDN: cache-first (نسخه‌دار و تغییرناپذیر) تا آفلاین کار کند.
-  if (url.origin === 'https://cdn.jsdelivr.net') {
+  // کتابخانه‌های CDN (unpkg): cache-first تا pdf-lib و هستهٔ ffmpeg آفلاین کار کنند.
+  if (url.origin === 'https://unpkg.com' || url.origin === 'https://cdn.jsdelivr.net') {
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
